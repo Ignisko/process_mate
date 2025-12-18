@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Mate - Fix Broken Processes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Identify and fix broken processes.">
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="logo.jpg" alt="Process Mate Logo" class="logo">
+        </div>
+    </header>
+
+    <main>
+        <div class="wizard-container" id="wizard">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <!-- Intro Step -->
+            <div class="step active" data-step="0">
+                <h1 class="hero-title">What process is broken for you?</h1>
+                <p class="hero-subtitle">Help us identify the invisible friction in your work and life.</p>
+                <button class="btn btn-primary" onclick="nextStep()">Start</button>
+            </div>
+
+            <!-- Step 1: Role/Context -->
+            <div class="step" data-step="1">
+                <h2>1. Tell us about you</h2>
+                <div class="form-group">
+                    <label>What's your context?</label>
+                    <select id="role-select">
+                        <option value="" disabled selected>Select your role...</option>
+                        <option value="founder">Solo Founder / Bootstrapper</option>
+                        <option value="freelancer">Freelancer / Agency Owner</option>
+                        <option value="employee">Employee (Tech)</option>
+                        <option value="employee_nontech">Employee (Non-Tech)</option>
+                        <option value="student">Student</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="buttons">
+                    <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+                    <button class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Description -->
+            <div class="step" data-step="2">
+                <h2>2. Describe the broken process</h2>
+                <div class="form-group">
+                    <label>What are you trying to do, and what goes wrong?</label>
+                    <textarea id="process-description" placeholder="e.g., I try to invoice clients, but I have to manually copy data from 3 sheets..."></textarea>
+                </div>
+                <div class="buttons">
+                    <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+                    <button class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Where it breaks -->
+            <div class="step" data-step="3">
+                <h2>3. Where does it break?</h2>
+                <div class="form-group">
+                    <label>Identify the main pain point</label>
+                    <select id="failure-point-select">
+                        <option value="" disabled selected>Select the type of failure...</option>
+                        <option value="manual_data">Manual data entry / Copy-paste</option>
+                        <option value="communication">Communication breakdown / Chasing people</option>
+                        <option value="tool_limitation">Tool doesn't do what I need</option>
+                        <option value="too_expensive">Too expensive / Overkill</option>
+                        <option value="complexity">Too complex / Confusing</option>
+                        <option value="compliance">Compliance / Bureaucracy</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <input type="text" id="failure-point-other" placeholder="Specify if other..." class="hidden" style="margin-top: 10px;">
+                </div>
+                <div class="buttons">
+                    <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+                    <button class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+             <!-- Step 4: Current Workaround -->
+             <div class="step" data-step="4">
+                <h2>4. How do you handle it now?</h2>
+                <div class="form-group">
+                    <label>Your current workaround (optional)</label>
+                    <textarea id="workaround" placeholder="e.g., I use a massive Excel sheet and cry..."></textarea>
+                </div>
+                <div class="buttons">
+                    <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+                    <button class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 5: Urgency & Pay -->
+            <div class="step" data-step="5">
+                <h2>5. How painful is this?</h2>
+                
+                <div class="form-group">
+                    <label>Urgency (1 = Annoying, 5 = Critical/Showstopper)</label>
+                    <div class="range-container">
+                        <span>1</span>
+                        <input type="range" id="urgency-range" min="1" max="5" value="3">
+                        <span>5</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Would you pay for a solution?</label>
+                    <div class="radio-group">
+                        <label class="radio-card">
+                            <input type="radio" name="pay" value="no">
+                            <span>No, free tools exist</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="pay" value="maybe">
+                            <span>Maybe, if cheap</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="pay" value="yes">
+                            <span>Yes, definitely</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+                    <button class="btn btn-accent" onclick="submitForm()">Submit</button>
+                </div>
+            </div>
+
+            <!-- Success Step -->
+            <div class="step" data-step="success">
+                <div class="success-icon">✨</div>
+                <h2>Thank you!</h2>
+                <p>Your input helps uncover hidden inefficiencies.</p>
+                <div class="buttons">
+                    <button class="btn btn-primary" onclick="restart()">Submit Another</button>
+                    <a href="analysis.html" class="btn btn-text">View Analysis (Founder Mode)</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Process Mate. <a href="#" onclick="exportData(event)">Export Data</a></p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

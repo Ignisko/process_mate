@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Mate - Analysis Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Dashboard specific overrides */
+        .dashboard-container {
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            flex-direction: column;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 20px;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .section-title {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 10px;
+        }
+
+        .response-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .response-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            padding: 20px;
+            border-radius: var(--radius);
+        }
+
+        .response-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .tag {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .tag.urgent {
+            background: #ef4444;
+        }
+
+        .tag.paid {
+            background: #22c55e;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-container">
+            <a href="index.html"><img src="logo.jpg" alt="Process Mate Logo" class="logo"></a>
+        </div>
+    </header>
+
+    <main>
+        <div class="dashboard-container">
+            <h1>Dashboard</h1>
+
+            <div class="toolbar">
+                <button class="btn btn-secondary" onclick="exportData()">Export JSON</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('import-file').click()">Import
+                    JSON</button>
+                <input type="file" id="import-file" accept=".json" onchange="importData(this)">
+                <button class="btn btn-secondary" onclick="clearData()"
+                    style="margin-left:auto; border-color: #ef4444; color: #ef4444;">Clear Data</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="total-count">0</div>
+                    <div class="stat-label">Total Responses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="high-urgency-count">0</div>
+                    <div class="stat-label">High Urgency (>3)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="willing-to-pay-count">0</div>
+                    <div class="stat-label">Willing to Pay</div>
+                </div>
+            </div>
+
+            <h2 class="section-title">Common Failure Points</h2>
+            <div id="failure-chart" class="stats-grid"
+                style="grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));">
+                <!-- Dynamically filled -->
+            </div>
+
+            <h2 class="section-title">Deep Dive: Responses</h2>
+            <div class="response-list" id="response-list">
+                <!-- Dynamically filled -->
+                <p style="color: var(--text-secondary); text-align: center;">No data found.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="analysis.js"></script>
+    <script src="app.js"></script>
+    <!-- Reusing export logic from app.js if needed, but analysis.js usually handles its own -->
+</body>
+
+</html>
