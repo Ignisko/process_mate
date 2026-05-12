@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +11,7 @@
     <link rel="stylesheet" href="style.css">
     <meta name="description" content="Identify and fix broken processes.">
 </head>
+
 <body>
 
     <header>
@@ -36,7 +38,7 @@
                 <h2>1. Tell us about you</h2>
                 <div class="form-group">
                     <label>What's your context?</label>
-                    <select id="role-select">
+                    <select id="role-select" name="role">
                         <option value="" disabled selected>Select your role...</option>
                         <option value="founder">Solo Founder / Bootstrapper</option>
                         <option value="freelancer">Freelancer / Agency Owner</option>
@@ -57,7 +59,8 @@
                 <h2>2. Describe the broken process</h2>
                 <div class="form-group">
                     <label>What are you trying to do, and what goes wrong?</label>
-                    <textarea id="process-description" placeholder="e.g., I try to invoice clients, but I have to manually copy data from 3 sheets..."></textarea>
+                    <textarea id="process-description" name="description"
+                        placeholder="e.g., I try to invoice clients, but I have to manually copy data from 3 sheets..."></textarea>
                 </div>
                 <div class="buttons">
                     <button class="btn btn-secondary" onclick="prevStep()">Back</button>
@@ -70,7 +73,7 @@
                 <h2>3. Where does it break?</h2>
                 <div class="form-group">
                     <label>Identify the main pain point</label>
-                    <select id="failure-point-select">
+                    <select id="failure-point-select" name="failure_point">
                         <option value="" disabled selected>Select the type of failure...</option>
                         <option value="manual_data">Manual data entry / Copy-paste</option>
                         <option value="communication">Communication breakdown / Chasing people</option>
@@ -80,7 +83,8 @@
                         <option value="compliance">Compliance / Bureaucracy</option>
                         <option value="other">Other</option>
                     </select>
-                    <input type="text" id="failure-point-other" placeholder="Specify if other..." class="hidden" style="margin-top: 10px;">
+                    <input type="text" id="failure-point-other" name="failure_point_other"
+                        placeholder="Specify if other..." class="hidden" style="margin-top: 10px;">
                 </div>
                 <div class="buttons">
                     <button class="btn btn-secondary" onclick="prevStep()">Back</button>
@@ -88,12 +92,13 @@
                 </div>
             </div>
 
-             <!-- Step 4: Current Workaround -->
-             <div class="step" data-step="4">
+            <!-- Step 4: Current Workaround -->
+            <div class="step" data-step="4">
                 <h2>4. How do you handle it now?</h2>
                 <div class="form-group">
                     <label>Your current workaround (optional)</label>
-                    <textarea id="workaround" placeholder="e.g., I use a massive Excel sheet and cry..."></textarea>
+                    <textarea id="workaround" name="workaround"
+                        placeholder="e.g., I use a massive Excel sheet and cry..."></textarea>
                 </div>
                 <div class="buttons">
                     <button class="btn btn-secondary" onclick="prevStep()">Back</button>
@@ -104,12 +109,12 @@
             <!-- Step 5: Urgency & Pay -->
             <div class="step" data-step="5">
                 <h2>5. How painful is this?</h2>
-                
+
                 <div class="form-group">
                     <label>Urgency (1 = Annoying, 5 = Critical/Showstopper)</label>
                     <div class="range-container">
                         <span>1</span>
-                        <input type="range" id="urgency-range" min="1" max="5" value="3">
+                        <input type="range" id="urgency-range" name="urgency" min="1" max="5" value="3">
                         <span>5</span>
                     </div>
                 </div>
@@ -157,4 +162,5 @@
 
     <script src="app.js"></script>
 </body>
+
 </html>
